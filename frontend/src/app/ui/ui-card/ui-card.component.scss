@@ -1,0 +1,6 @@
+﻿@use '../../theme/mixins' as mixins;
+
+.ui-card {
+  @include mixins.glass-card;
+  padding: calc(var(--grid) * 3);
+}

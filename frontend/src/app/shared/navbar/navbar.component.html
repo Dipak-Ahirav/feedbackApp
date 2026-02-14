@@ -1,0 +1,21 @@
+﻿<mat-toolbar class="navbar">
+  <a class="brand" routerLink="/feed">Community</a>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="!isAuthed(); else authed">
+    <a mat-button routerLink="/login">Login</a>
+    <a mat-stroked-button routerLink="/register">Register</a>
+  </ng-container>
+
+  <ng-template #authed>
+    <a mat-button routerLink="/create">Create</a>
+    <a mat-button routerLink="/profile">Profile</a>
+    <a *ngIf="isAdmin()" mat-button routerLink="/admin">Admin</a>
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item (click)="logout()">Logout</button>
+    </mat-menu>
+  </ng-template>
+</mat-toolbar>

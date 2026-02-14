@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget id="com.community.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+  <name>CommunityApp</name>
+  <description>Community Feedback App (Cordova)</description>
+  <author email="dev@example.com" href="https://example.com">Community Team</author>
+  <content src="index.html" />
+  <allow-navigation href="*" />
+  <access origin="*" />
+  <preference name="BackupWebStorage" value="none" />
+  <preference name="SplashScreen" value="none" />
+  <preference name="AndroidInsecureFileModeEnabled" value="true" />
+  <platform name="android">
+    <preference name="android-minSdkVersion" value="24" />
+  </platform>
+</widget>

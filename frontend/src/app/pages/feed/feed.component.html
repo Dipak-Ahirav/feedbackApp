@@ -1,0 +1,65 @@
+﻿<section class="feed-header">
+  <div>
+    <h1>Community feedback</h1>
+    <p>Discover ideas, feature requests, and community insights.</p>
+  </div>
+  <ui-button (action)="refresh()">Refresh</ui-button>
+</section>
+
+<section class="controls">
+  <mat-form-field appearance="outline" class="search">
+    <mat-label>Search</mat-label>
+    <input matInput [formControl]="searchControl" placeholder="Search posts" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="tag">
+    <mat-label>Tag</mat-label>
+    <mat-select [formControl]="tagControl">
+      <mat-option *ngFor="let tag of tags" [value]="tag">{{ tag }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-button-toggle-group [formControl]="sortControl" aria-label="Sort">
+    <mat-button-toggle value="latest">Latest</mat-button-toggle>
+    <mat-button-toggle value="top">Top</mat-button-toggle>
+  </mat-button-toggle-group>
+</section>
+
+<section class="feed-grid" *ngIf="!loading; else loadingTpl">
+  <ui-card *ngFor="let post of posts" class="post-card" [routerLink]="['/posts', post._id]">
+    <div class="post-top">
+      <h3>{{ post.title }}</h3>
+      <span class="chip">{{ post.likeCount }} likes</span>
+    </div>
+    <p>{{ preview(post.content) }}</p>
+    <mat-chip-listbox>
+      <mat-chip *ngFor="let tag of post.tags">{{ tag }}</mat-chip>
+    </mat-chip-listbox>
+    <div class="meta">
+      <span>By {{ authorName(post) }}</span>
+      <span>{{ post.commentCount }} comments</span>
+    </div>
+    <div class="meta">
+      <span>{{ post.createdAt | date: 'mediumDate' }}</span>
+    </div>
+  </ui-card>
+</section>
+
+<ng-template #loadingTpl>
+  <section class="feed-grid">
+    <ui-card class="post-card" *ngFor="let _ of [1,2,3,4]">
+      <div class="skeleton" style="height: 22px; width: 60%"></div>
+      <div class="skeleton" style="height: 14px; width: 100%; margin-top: 12px"></div>
+      <div class="skeleton" style="height: 14px; width: 90%; margin-top: 8px"></div>
+      <div class="skeleton" style="height: 14px; width: 70%; margin-top: 8px"></div>
+    </ui-card>
+  </section>
+</ng-template>
+
+<mat-paginator
+  [length]="meta.total"
+  [pageSize]="meta.limit"
+  [pageIndex]="meta.page - 1"
+  [pageSizeOptions]="[5, 10, 20, 50]"
+  (page)="onPageChange($event)"
+></mat-paginator>

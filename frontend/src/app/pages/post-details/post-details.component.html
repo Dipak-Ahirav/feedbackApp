@@ -1,0 +1,99 @@
+﻿<ng-container *ngIf="!loadingPost && post; else loadingTpl">
+  <ui-card class="post-card">
+    <div class="post-header">
+      <div>
+        <h2>{{ post.title }}</h2>
+        <p class="meta">By {{ postAuthorName() }} · {{ post.createdAt | date: 'medium' }}</p>
+      </div>
+      <div class="post-actions">
+        <ui-button (action)="toggleLike()">
+          {{ likedByMe ? 'Unlike' : 'Like' }} ({{ post.likeCount }})
+        </ui-button>
+        <a *ngIf="canEditPost()" class="ghost" [routerLink]="['/posts', post._id, 'edit']">Edit</a>
+      </div>
+    </div>
+
+    <p class="content">{{ post.content }}</p>
+
+    <mat-chip-listbox>
+      <mat-chip *ngFor="let tag of post.tags">{{ tag }}</mat-chip>
+    </mat-chip-listbox>
+
+    <div class="counts">{{ post.commentCount }} comments</div>
+  </ui-card>
+
+  <section class="comment-form" *ngIf="canInteract(); else loginHint">
+    <h3>Add a comment</h3>
+    <form [formGroup]="commentForm" (ngSubmit)="submitComment()" class="form-grid">
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Comment</mat-label>
+        <textarea matInput rows="3" formControlName="content"></textarea>
+      </mat-form-field>
+      <ui-button type="submit">Post comment</ui-button>
+    </form>
+  </section>
+
+  <ng-template #loginHint>
+    <p class="hint">Please <a routerLink="/login">log in</a> to comment.</p>
+  </ng-template>
+
+  <section class="comments">
+    <div class="section-header">
+      <h3>Comments</h3>
+      <span>{{ commentMeta.total }} total</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div *ngIf="loadingComments" class="comments-loading">
+      <div class="skeleton" style="height: 14px; width: 60%"></div>
+      <div class="skeleton" style="height: 14px; width: 90%; margin-top: 8px"></div>
+      <div class="skeleton" style="height: 14px; width: 80%; margin-top: 8px"></div>
+    </div>
+
+    <div *ngFor="let comment of comments" class="comment">
+      <div class="comment-header">
+        <strong>{{ authorName(comment) }}</strong>
+        <span>{{ comment.createdAt | date: 'short' }}</span>
+      </div>
+
+      <div *ngIf="editingCommentId !== comment._id; else editTpl">
+        <p>{{ comment.content }}</p>
+      </div>
+
+      <ng-template #editTpl>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Edit comment</mat-label>
+          <textarea matInput rows="3" [formControl]="editControl"></textarea>
+        </mat-form-field>
+      </ng-template>
+
+      <div class="comment-actions" *ngIf="canEdit(comment)">
+        <ng-container *ngIf="editingCommentId !== comment._id; else editActions">
+          <a class="ghost" (click)="startEdit(comment)">Edit</a>
+          <a class="danger" (click)="deleteComment(comment)">Delete</a>
+        </ng-container>
+        <ng-template #editActions>
+          <a class="ghost" (click)="saveEdit(comment)">Save</a>
+          <a class="ghost" (click)="cancelEdit()">Cancel</a>
+        </ng-template>
+      </div>
+    </div>
+
+    <mat-paginator
+      [length]="commentMeta.total"
+      [pageSize]="commentMeta.limit"
+      [pageIndex]="commentMeta.page - 1"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onCommentPage($event)"
+    ></mat-paginator>
+  </section>
+</ng-container>
+
+<ng-template #loadingTpl>
+  <ui-card class="post-card">
+    <div class="skeleton" style="height: 28px; width: 60%"></div>
+    <div class="skeleton" style="height: 14px; width: 40%; margin-top: 8px"></div>
+    <div class="skeleton" style="height: 140px; margin-top: 16px"></div>
+  </ui-card>
+</ng-template>

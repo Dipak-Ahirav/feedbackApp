@@ -1,0 +1,16 @@
+﻿.app-shell {
+  padding: calc(var(--grid) * 3);
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 70vh;
+  padding-bottom: 140px;
+  position: relative;
+}
+
+.offline-banner {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+  padding: 10px 16px;
+  text-align: center;
+  font-weight: 600;
+}

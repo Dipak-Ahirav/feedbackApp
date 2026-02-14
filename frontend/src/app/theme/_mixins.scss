@@ -1,0 +1,11 @@
+﻿@mixin glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-lg);
+}
+
+@mixin gradient-accent {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+}

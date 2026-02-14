@@ -1,0 +1,44 @@
+﻿<ui-card class="profile-card" *ngIf="!loadingUser; else loadingTpl">
+  <div class="profile-header">
+    <h2>Profile</h2>
+    <ui-button variant="danger" (action)="logout()">Logout</ui-button>
+  </div>
+  <div class="row"><span>Name</span><strong>{{ user?.name }}</strong></div>
+  <div class="row"><span>Email</span><strong>{{ user?.email }}</strong></div>
+  <div class="row"><span>Role</span><strong>{{ user?.role }}</strong></div>
+</ui-card>
+
+<ui-card class="posts-card">
+  <div class="posts-header">
+    <h3>My Posts</h3>
+  </div>
+
+  <div *ngIf="loadingPosts" class="loading">
+    <div class="skeleton" style="height: 18px; width: 60%"></div>
+    <div class="skeleton" style="height: 18px; width: 80%; margin-top: 8px"></div>
+  </div>
+
+  <div *ngIf="!loadingPosts && posts.length === 0" class="empty">
+    No posts yet.
+  </div>
+
+  <div class="post-row" *ngFor="let post of posts">
+    <div>
+      <a [routerLink]="['/posts', post._id]" class="title">{{ post.title }}</a>
+      <p class="meta">
+        {{ post.createdAt | date: 'mediumDate' }} · {{ post.likeCount }} likes · {{ post.commentCount }} comments
+      </p>
+    </div>
+    <div class="actions">
+      <a class="ghost" [routerLink]="['/posts', post._id, 'edit']">Edit</a>
+      <a class="danger" (click)="deletePost(post)">Delete</a>
+    </div>
+  </div>
+</ui-card>
+
+<ng-template #loadingTpl>
+  <ui-card class="profile-card">
+    <div class="skeleton" style="height: 20px; width: 40%"></div>
+    <div class="skeleton" style="height: 16px; width: 70%; margin-top: 12px"></div>
+  </ui-card>
+</ng-template>

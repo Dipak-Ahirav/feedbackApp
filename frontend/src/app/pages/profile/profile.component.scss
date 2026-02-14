@@ -1,0 +1,77 @@
+﻿.profile-card {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-soft);
+}
+
+.posts-card {
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.post-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 0;
+}
+
+.title {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.meta {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.danger {
+  color: #f87171;
+  cursor: pointer;
+}
+
+.loading {
+  display: grid;
+  gap: 8px;
+}
+
+.empty {
+  color: var(--text-soft);
+}
+
+@media (max-width: 720px) {
+  .post-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

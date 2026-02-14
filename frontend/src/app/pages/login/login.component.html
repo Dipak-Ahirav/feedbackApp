@@ -1,0 +1,15 @@
+﻿<ui-card class="auth-card">
+  <div class="auth-header">
+    <h2>Welcome back</h2>
+    <p>Sign in to continue</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+    <ui-input label="Email" type="email" [control]="form.controls.email"></ui-input>
+    <ui-input label="Password" type="password" [control]="form.controls.password"></ui-input>
+
+    <ui-button type="submit" [full]="true">Login</ui-button>
+  </form>
+
+  <p class="alt">No account? <a routerLink="/register">Create one</a></p>
+</ui-card>

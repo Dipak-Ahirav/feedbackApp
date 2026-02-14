@@ -1,0 +1,101 @@
+﻿.post-card {
+  display: grid;
+  gap: 12px;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ghost {
+  color: var(--text-soft);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.danger {
+  color: #f87171;
+  cursor: pointer;
+}
+
+.meta {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+}
+
+.content {
+  white-space: pre-line;
+}
+
+.counts {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.comment-form {
+  margin-top: 24px;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.full {
+  width: 100%;
+}
+
+.comments {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.comment {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 0;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.hint {
+  margin: 16px 0;
+}
+
+.comments-loading {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+@media (max-width: 720px) {
+  .post-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

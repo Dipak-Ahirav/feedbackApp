@@ -1,0 +1,77 @@
+﻿<section class="admin-grid">
+  <mat-card>
+    <div class="section-header">
+      <h2>Posts moderation</h2>
+      <mat-button-toggle-group [formControl]="postFilter" aria-label="Post filter">
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="active">Active</mat-button-toggle>
+        <mat-button-toggle value="hidden">Hidden</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    <div *ngIf="loadingPosts" class="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="28"></mat-progress-spinner>
+    </div>
+
+    <div *ngFor="let post of posts" class="item">
+      <div>
+        <strong>{{ post.title }}</strong>
+        <div class="meta">By {{ postAuthorName(post) }} · {{ post.createdAt | date: 'mediumDate' }}</div>
+        <mat-chip-listbox>
+          <mat-chip *ngFor="let tag of post.tags">{{ tag }}</mat-chip>
+        </mat-chip-listbox>
+      </div>
+      <div class="actions">
+        <mat-chip class="status" [ngClass]="post.status">{{ post.status }}</mat-chip>
+        <button mat-stroked-button color="primary" (click)="togglePost(post)">
+          {{ post.status === 'hidden' ? 'Unhide' : 'Hide' }}
+        </button>
+      </div>
+    </div>
+
+    <mat-paginator
+      [length]="postMeta.total"
+      [pageSize]="postMeta.limit"
+      [pageIndex]="postMeta.page - 1"
+      [pageSizeOptions]="[5, 10, 20, 50]"
+      (page)="onPostPage($event)"
+    ></mat-paginator>
+  </mat-card>
+
+  <mat-card>
+    <div class="section-header">
+      <h2>Comments moderation</h2>
+      <mat-button-toggle-group [formControl]="commentFilter" aria-label="Comment filter">
+        <mat-button-toggle value="all">All</mat-button-toggle>
+        <mat-button-toggle value="active">Active</mat-button-toggle>
+        <mat-button-toggle value="hidden">Hidden</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    <div *ngIf="loadingComments" class="loading">
+      <mat-progress-spinner mode="indeterminate" diameter="28"></mat-progress-spinner>
+    </div>
+
+    <div *ngFor="let comment of comments" class="item">
+      <div>
+        <strong>{{ commentAuthorName(comment) }}</strong>
+        <div class="meta">On {{ commentPostTitle(comment) }} · {{ comment.createdAt | date: 'short' }}</div>
+        <p>{{ comment.content }}</p>
+      </div>
+      <div class="actions">
+        <mat-chip class="status" [ngClass]="comment.status">{{ comment.status }}</mat-chip>
+        <button mat-stroked-button color="primary" (click)="toggleComment(comment)">
+          {{ comment.status === 'hidden' ? 'Unhide' : 'Hide' }}
+        </button>
+      </div>
+    </div>
+
+    <mat-paginator
+      [length]="commentMeta.total"
+      [pageSize]="commentMeta.limit"
+      [pageIndex]="commentMeta.page - 1"
+      [pageSizeOptions]="[5, 10, 20, 50]"
+      (page)="onCommentPage($event)"
+    ></mat-paginator>
+  </mat-card>
+</section>

@@ -1,0 +1,8 @@
+@use './app/theme/tokens';
+@use './app/theme/mixins';
+@use './app/theme/base';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+:root {
+  color-scheme: dark;
+}

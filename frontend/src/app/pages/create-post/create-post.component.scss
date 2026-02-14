@@ -1,0 +1,24 @@
+﻿.form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+
+.form-header h2 {
+  margin: 0;
+}
+
+.form-header p {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.full {
+  width: 100%;
+}

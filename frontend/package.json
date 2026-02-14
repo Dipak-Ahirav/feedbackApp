@@ -1,0 +1,61 @@
+{
+    "name":  "community-app",
+    "version":  "0.0.0",
+    "scripts":  {
+                    "ng":  "ng",
+                    "start":  "ng serve",
+                    "build":  "ng build",
+                    "watch":  "ng build --watch --configuration development",
+                    "test":  "ng test",
+                    "build:cordova":  "ng build --configuration production --output-path cordova/www --base-href ./",
+                    "cordova:add:android":  "npm run build:cordova \u0026\u0026 npx cordova platform add android --cwd cordova",
+                    "cordova:build:android":  "npm run build:cordova \u0026\u0026 npx cordova build android --cwd cordova",
+                    "cordova:run:android":  "npm run build:cordova \u0026\u0026 npx cordova run android --cwd cordova",
+                    "cordova:plugin:add:network":  "npx cordova plugin add cordova-plugin-network-information --cwd cordova",
+                    "cordova:plugin:add:secure-storage":  "npx cordova plugin add cordova-plugin-secure-storage-echo --cwd cordova",
+                    "cordova:plugin:add:firebasex":  "npx cordova plugin add cordova-plugin-firebasex --cwd cordova",
+                    "lint":  "eslint \"src/**/*.ts\""
+                },
+    "prettier":  {
+                     "printWidth":  100,
+                     "singleQuote":  true,
+                     "overrides":  [
+                                       {
+                                           "files":  "*.html",
+                                           "options":  {
+                                                           "parser":  "angular"
+                                                       }
+                                       }
+                                   ]
+                 },
+    "private":  true,
+    "packageManager":  "npm@10.8.2",
+    "dependencies":  {
+                         "@angular/animations":  "^21.1.3",
+                         "@angular/cdk":  "~21.1.3",
+                         "@angular/common":  "^21.1.3",
+                         "@angular/compiler":  "^21.1.3",
+                         "@angular/core":  "^21.1.3",
+                         "@angular/forms":  "^21.1.3",
+                         "@angular/material":  "~21.1.3",
+                         "@angular/platform-browser":  "^21.1.3",
+                         "@angular/router":  "^21.1.3",
+                         "rxjs":  "~7.8.0",
+                         "tslib":  "^2.3.0",
+                         "socket.io-client":  "^4.7.5"
+                     },
+    "devDependencies":  {
+                            "@angular/build":  "^21.1.3",
+                            "@angular/cli":  "^21.1.3",
+                            "@angular/compiler-cli":  "^21.1.0",
+                            "jsdom":  "^27.1.0",
+                            "typescript":  "~5.9.2",
+                            "vitest":  "^4.0.8",
+                            "cordova":  "^12.0.0",
+                            "eslint":  "^8.57.0",
+                            "@typescript-eslint/parser":  "^7.18.0",
+                            "@typescript-eslint/eslint-plugin":  "^7.18.0",
+                            "eslint-config-prettier":  "^9.1.0",
+                            "prettier":  "^3.3.3"
+                        }
+}

@@ -1,0 +1,26 @@
+﻿.auth-card {
+  max-width: 420px;
+  margin: 56px auto;
+  display: grid;
+  gap: 20px;
+}
+
+.auth-header h2 {
+  margin: 0;
+}
+
+.auth-header p {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+}
+
+.auth-form {
+  display: grid;
+  gap: 14px;
+}
+
+.alt {
+  text-align: center;
+  margin: 0;
+  color: var(--text-soft);
+}

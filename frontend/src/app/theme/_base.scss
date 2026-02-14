@@ -1,0 +1,93 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Poppins', 'Roboto', 'Helvetica Neue', sans-serif;
+  background: radial-gradient(circle at top, #1e1b4b 0%, #0b1120 40%, #0f172a 100%);
+  color: var(--text, #f8fafc);
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20% 0 0 0;
+  background: radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.35), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(34, 211, 238, 0.2), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(79, 70, 229, 0.3), transparent 45%);
+  filter: blur(40px);
+  z-index: -1;
+}
+
+a {
+  color: inherit;
+}
+
+mat-card {
+  background: transparent !important;
+  color: var(--text);
+}
+
+mat-toolbar {
+  background: rgba(15, 23, 42, 0.7) !important;
+  backdrop-filter: blur(16px);
+  color: var(--text, #f8fafc);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-chip-listbox,
+mat-chip-grid {
+  color: var(--text);
+}
+
+mat-icon {
+  color: var(--text, #f8fafc);
+}
+
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: rgba(255, 255, 255, 0.06);
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.14);
+  --mdc-outlined-text-field-focus-outline-color: rgba(124, 58, 237, 0.8);
+  --mdc-outlined-text-field-label-text-color: var(--text-soft);
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button {
+  border-radius: var(--radius-sm) !important;
+  color: var(--text, #f8fafc);
+}
+
+.mat-mdc-form-field,
+.mat-mdc-select-value,
+.mat-mdc-select-arrow,
+.mat-mdc-input-element,
+.mat-mdc-option,
+.mat-mdc-paginator,
+.mat-mdc-paginator-range-label,
+.mat-mdc-chip,
+.mat-mdc-chip-action-label {
+  color: var(--text, #f8fafc);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 25%, rgba(255, 255, 255, 0.14) 37%, rgba(255, 255, 255, 0.06) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}

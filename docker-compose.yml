@@ -1,0 +1,28 @@
+﻿version: "3.9"
+services:
+  mongodb:
+    image: mongo:7
+    container_name: community-feedback-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: community-feedback-backend
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/community_feedback
+      JWT_SECRET: change_me
+      PORT: 4001
+    ports:
+      - "4001:4001"
+
+volumes:
+  mongo-data:
