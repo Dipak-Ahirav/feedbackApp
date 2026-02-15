@@ -8,12 +8,12 @@
                     "watch":  "ng build --watch --configuration development",
                     "test":  "ng test",
                     "build:cordova":  "ng build --configuration production --output-path cordova/www --base-href ./",
-                    "cordova:add:android":  "npm run build:cordova \u0026\u0026 npx cordova platform add android --cwd cordova",
-                    "cordova:build:android":  "npm run build:cordova \u0026\u0026 npx cordova build android --cwd cordova",
-                    "cordova:run:android":  "npm run build:cordova \u0026\u0026 npx cordova run android --cwd cordova",
-                    "cordova:plugin:add:network":  "npx cordova plugin add cordova-plugin-network-information --cwd cordova",
-                    "cordova:plugin:add:secure-storage":  "npx cordova plugin add cordova-plugin-secure-storage-echo --cwd cordova",
-                    "cordova:plugin:add:firebasex":  "npx cordova plugin add cordova-plugin-firebasex --cwd cordova",
+                    "cordova:add:android":  "npm run build:cordova \u0026\u0026 cd cordova \u0026\u0026 npx cordova platform add android",
+                    "cordova:build:android":  "npm run build:cordova \u0026\u0026 cd cordova \u0026\u0026 npx cordova build android",
+                    "cordova:run:android":  "npm run build:cordova \u0026\u0026 cd cordova \u0026\u0026 npx cordova run android",
+                    "cordova:plugin:add:network":  "cd cordova \u0026\u0026 npx cordova plugin add cordova-plugin-network-information",
+                    "cordova:plugin:add:secure-storage":  "cd cordova \u0026\u0026 npx cordova plugin add cordova-plugin-secure-storage-echo",
+                    "cordova:plugin:add:firebasex":  "cd cordova \u0026\u0026 npx cordova plugin add cordova-plugin-firebasex",
                     "lint":  "eslint \"src/**/*.ts\""
                 },
     "prettier":  {

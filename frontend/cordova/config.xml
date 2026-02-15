@@ -3,7 +3,7 @@
   <name>CommunityApp</name>
   <description>Community Feedback App (Cordova)</description>
   <author email="dev@example.com" href="https://example.com">Community Team</author>
-  <content src="index.html" />
+  <content src="browser/index.html" />
   <allow-navigation href="*" />
   <access origin="*" />
   <preference name="BackupWebStorage" value="none" />
