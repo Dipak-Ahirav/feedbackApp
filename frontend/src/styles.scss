@@ -6,3 +6,56 @@
 :root {
   color-scheme: dark;
 }
+
+body,
+.mat-typography,
+.mat-mdc-typography,
+.mdc-typography {
+  color: var(--text, #f8fafc);
+}
+
+.mat-mdc-card,
+.mat-mdc-dialog-container,
+.mat-mdc-menu-panel,
+.mat-mdc-option,
+.mat-mdc-select-value-text,
+.mat-mdc-select-arrow,
+.mat-mdc-list-item,
+.mat-mdc-paginator,
+.mat-mdc-paginator-page-size-label,
+.mat-mdc-paginator-range-label,
+.mat-mdc-tab,
+.mat-mdc-tab-link,
+.mat-mdc-tab-label,
+.mat-mdc-snack-bar-container,
+.mat-mdc-tooltip,
+.mat-mdc-chip,
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-icon-button,
+.mat-mdc-fab,
+.mat-mdc-mini-fab {
+  color: var(--text, #f8fafc) !important;
+}
+
+.mat-mdc-form-field .mdc-text-field__input {
+  color: var(--text, #f8fafc) !important;
+}
+
+.mat-mdc-form-field .mdc-floating-label {
+  color: var(--text-soft, #94a3b8) !important;
+}
+
+.mat-mdc-form-field .mdc-text-field__input::placeholder {
+  color: var(--text-soft, #94a3b8) !important;
+}
+
+.mat-mdc-option .mdc-list-item__primary-text,
+.mat-mdc-option .mdc-list-item__secondary-text,
+.mat-mdc-menu-item-text,
+.mdc-list-item__primary-text,
+.mdc-list-item__secondary-text {
+  color: var(--text, #f8fafc) !important;
+}

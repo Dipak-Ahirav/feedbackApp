@@ -1,5 +1,8 @@
-﻿<mat-toolbar class="navbar">
-  <a class="brand" routerLink="/feed">Community</a>
+<mat-toolbar class="navbar">
+  <a class="brand" routerLink="/feed">
+    <img class="brand-logo" src="logo.svg" alt="Community logo" />
+    <span>Community</span>
+  </a>
   <span class="spacer"></span>
 
   <ng-container *ngIf="!isAuthed(); else authed">
